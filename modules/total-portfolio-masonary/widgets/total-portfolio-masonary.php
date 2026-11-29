@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
 
 class TotalPortfolioMasonary extends Widget_Base {
 
+    /** Isotope loads only on pages with this widget. */
+    public function get_script_depends() {
+        return ['isotope-pkgd'];
+    }
+
     /** Widget Name */
     public function get_name() {
         return 'total-portfolio-masonary';
@@ -311,7 +316,7 @@ class TotalPortfolioMasonary extends Widget_Base {
             <?php
             $portfolio_cat = $settings['category_ids'];
             $portfolio_active_cat = $settings['active_cat'];
-            $active_tab = ($portfolio_active_cat == '*') ? '*' : '.hash-portfolio-' . $portfolio_active_cat;
+            $active_tab = ($portfolio_active_cat == '*') ? '*' : '.hash-portfolio-' . sanitize_html_class($portfolio_active_cat);
             $show_all = $settings['display_all_tab'];
             $tab_alignment = $settings['tab_alignment'];
 

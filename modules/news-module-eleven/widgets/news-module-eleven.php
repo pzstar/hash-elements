@@ -534,7 +534,7 @@ class NewsModuleEleven extends Widget_Base {
     protected function query_args() {
         $settings = $this->get_settings();
 
-        $post_type = $args['post_type'] = $settings['posts_post_type'];
+        $post_type = $args['post_type'] = hash_elements_query_post_type($settings['posts_post_type']);
         $args['orderby'] = $settings['posts_orderby'];
         $args['order'] = $settings['posts_order'];
         $args['ignore_sticky_posts'] = 1;

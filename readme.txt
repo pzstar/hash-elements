@@ -3,7 +3,7 @@ Contributors: hashthemes
 Tags: elementor, hashthemes, drag and drop, page builder
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -40,6 +40,10 @@ The easy way to install the plugin is via WordPress.org plugin directory.
 </ol>
 
 == Changelog ==
+= 1.6.1 - 28 Nov, 2026 =
+* Security - The portfolio layout script loaded on every Elementor page, and content elsewhere on a page could start it with its own options and run JavaScript; it now loads only with the Portfolio Masonry widget and starts only from the plugin's own code - Fixed
+* Security - News, Tile, Ticker, Carousel, Timeline and Blog widgets could list entries of private post types, such as WooCommerce coupons; they now only list the public post types offered in their Source option - Fixed
+
 = 1.6.0 - 16 Nov, 2026 =
 * Material Design Icons updated to 7.4.47 and loaded under the same stylesheet handle as in the other HashThemes themes and plugins, so it loads only once - Changed
 

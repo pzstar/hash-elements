@@ -182,6 +182,7 @@
                 var $container = $('.het-portfolio-posts-' + $id).imagesLoaded(function () {
                     $container.isotope({
                         itemSelector: '.het-portfolio',
+                        isJQueryFiltering: false,
                         filter: active_tab
                     });
 
@@ -191,6 +192,7 @@
 
                     $container.isotope({
                         itemSelector: '.het-portfolio',
+                        isJQueryFiltering: false,
                         filter: active_tab,
                     });
                 });

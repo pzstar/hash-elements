@@ -43,6 +43,19 @@ if (!function_exists('hash_elements_time_ago')) {
 
 }
 
+// Saved widget values aren't limited to the Source dropdown, so only its public post types are queried; anything else becomes post.
+if (!function_exists('hash_elements_query_post_type')) {
+
+    function hash_elements_query_post_type($post_type) {
+        $allowed = get_post_types(['show_in_nav_menus' => true]);
+        if (is_string($post_type) && isset($allowed[$post_type]) && is_post_type_viewable($post_type)) {
+            return $post_type;
+        }
+        return 'post';
+    }
+
+}
+
 // Custom Excerpt
 if (!function_exists('hash_elements_custom_excerpt')) {
 

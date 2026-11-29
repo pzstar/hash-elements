@@ -122,6 +122,10 @@ class HASHELE_Widget_Loader {
         wp_register_script('modernizr', HASHELE_URL . 'assets/js/modernizr.js', array(), HASHELE_VERSION, true);
         wp_register_script('draggabilly', HASHELE_URL . 'assets/js/draggabilly.pkgd.js', array('jquery'), HASHELE_VERSION, true);
         wp_register_script('elastiStack', HASHELE_URL . 'assets/js/elastiStack.js', array('jquery'), HASHELE_VERSION, true);
+        // Loaded only by the Portfolio widget (get_script_depends), not on every Elementor page.
+        wp_register_script('isotope-pkgd', HASHELE_URL . 'assets/js/isotope.pkgd.js', array('jquery', 'imagesloaded'), HASHELE_VERSION, true);
+        // The plugin starts Isotope from its own JS, so strip Isotope's markup auto-start hooks: post content could otherwise start it with attacker options.
+        wp_add_inline_script('isotope-pkgd', '(function(){function s(){document.querySelectorAll("[data-isotope],[data-isotope-options],.js-isotope").forEach(function(e){e.removeAttribute("data-isotope");e.removeAttribute("data-isotope-options");e.classList.remove("js-isotope");});}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",s);}else{s();}})();', 'before');
     }
 
     /**
@@ -132,7 +136,6 @@ class HASHELE_Widget_Loader {
         wp_enqueue_script('nivo-lightbox', HASHELE_URL . 'assets/js/nivo-lightbox.js', array('jquery'), HASHELE_VERSION, true);
         wp_enqueue_script('odometer', HASHELE_URL . 'assets/js/odometer.js', array('jquery'), HASHELE_VERSION, true);
         wp_enqueue_script('waypoint', HASHELE_URL . 'assets/js/waypoint.js', array('jquery'), HASHELE_VERSION, true);
-        wp_enqueue_script('isotope-pkgd', HASHELE_URL . 'assets/js/isotope.pkgd.js', array('jquery', 'imagesloaded'), HASHELE_VERSION, true);
         wp_enqueue_script('ResizeSensor', HASHELE_URL . 'assets/js/ResizeSensor.js', array('jquery'), HASHELE_VERSION, true);
         wp_enqueue_script('theia-sticky-sidebarr', HASHELE_URL . 'assets/js/theia-sticky-sidebar.js', array('jquery'), HASHELE_VERSION, true);
 
