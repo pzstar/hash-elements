@@ -23,18 +23,34 @@
 
             elementor.hooks.addAction('frontend/element_ready/column', HashElements.elementorColumn);
         },
+        // data-params is untrusted markup: return a plain object or {}.
+        params: function ($el) {
+            try {
+                var p = JSON.parse($el.attr('data-params'));
+                return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+            } catch (e) {
+                return {};
+            }
+        },
+        bool: function (v) {
+            return v === true || v === 'true';
+        },
+        num: function (v, def) {
+            v = parseInt(v, 10);
+            return isNaN(v) ? def : v;
+        },
         ticker: function ($scope) {
             var $element = $scope.find('.he-ticker');
             if ($element.length > 0) {
-                var params = JSON.parse($element.find('.owl-carousel').attr('data-params'));
+                var params = HashElements.params($element.find('.owl-carousel'));
                 $element.find('.owl-carousel').owlCarousel({
                     rtl: JSON.parse(hash_element_params.is_rtl),
                     items: 1,
                     margin: 10,
                     loop: true,
                     mouseDrag: false,
-                    autoplay: params.autoplay,
-                    autoplayTimeout: parseInt(params.pause) * 1000,
+                    autoplay: HashElements.bool(params.autoplay),
+                    autoplayTimeout: HashElements.num(params.pause, 5) * 1000,
                     nav: true,
                     dots: false,
                     navText: ['<i class="mdi-chevron-left"></i>', '<i class="mdi-chevron-right"></i>']
@@ -44,30 +60,30 @@
         carousel: function ($scope) {
             var $element = $scope.find('.he-carousel-block-wrap');
             if ($element.length > 0) {
-                var params = JSON.parse($element.attr('data-params'));
+                var params = HashElements.params($element);
                 $element.owlCarousel({
                     rtl: JSON.parse(hash_element_params.is_rtl),
                     loop: true,
-                    autoplay: JSON.parse(params.autoplay),
-                    autoplayTimeout: params.pause,
-                    nav: JSON.parse(params.nav),
-                    dots: JSON.parse(params.dots),
+                    autoplay: HashElements.bool(params.autoplay),
+                    autoplayTimeout: HashElements.num(params.pause, 5000),
+                    nav: HashElements.bool(params.nav),
+                    dots: HashElements.bool(params.dots),
                     navText: ['<i class="mdi-chevron-left"></i>', '<i class="mdi-chevron-right"></i>'],
                     responsive: {
                         0: {
-                            items: params.items_mobile,
-                            margin: params.margin_mobile,
-                            stagePadding: params.stagepadding_mobile
+                            items: HashElements.num(params.items_mobile, 1),
+                            margin: HashElements.num(params.margin_mobile, 30),
+                            stagePadding: HashElements.num(params.stagepadding_mobile, 0)
                         },
                         580: {
-                            items: params.items_tablet,
-                            margin: params.margin_tablet,
-                            stagePadding: params.stagepadding_tablet
+                            items: HashElements.num(params.items_tablet, 2),
+                            margin: HashElements.num(params.margin_tablet, 30),
+                            stagePadding: HashElements.num(params.stagepadding_tablet, 0)
                         },
                         860: {
-                            items: params.items,
-                            margin: params.margin,
-                            stagePadding: params.stagepadding
+                            items: HashElements.num(params.items, 3),
+                            margin: HashElements.num(params.margin, 30),
+                            stagePadding: HashElements.num(params.stagepadding, 0)
                         }
                     }
                 })
@@ -76,26 +92,26 @@
         squareLogoCarousel: function ($scope) {
             var $element = $scope.find('.he-client-logo-slider');
             if ($element.length > 0) {
-                var params = JSON.parse($element.attr('data-params'));
+                var params = HashElements.params($element);
                 $element.owlCarousel({
                     rtl: JSON.parse(hash_element_params.is_rtl),
-                    autoplay: JSON.parse(params.autoplay),
+                    autoplay: HashElements.bool(params.autoplay),
                     loop: true,
                     nav: false,
-                    dots: JSON.parse(params.dots),
-                    autoplayTimeout: params.pause,
+                    dots: HashElements.bool(params.dots),
+                    autoplayTimeout: HashElements.num(params.pause, 5000),
                     responsive: {
                         0: {
-                            items: params.items_mobile,
-                            margin: params.margin_mobile,
+                            items: HashElements.num(params.items_mobile, 1),
+                            margin: HashElements.num(params.margin_mobile, 30),
                         },
                         480: {
-                            items: params.items_tablet,
-                            margin: params.margin_tablet,
+                            items: HashElements.num(params.items_tablet, 2),
+                            margin: HashElements.num(params.margin_tablet, 30),
                         },
                         768: {
-                            items: params.items,
-                            margin: params.margin,
+                            items: HashElements.num(params.items, 3),
+                            margin: HashElements.num(params.margin, 30),
                         }
                     }
                 });
@@ -135,15 +151,15 @@
         squareSlider: function ($scope) {
             var $element = $scope.find('.he-bx-slider');
             if ($element.length > 0) {
-                var params = JSON.parse($element.attr('data-params'));
+                var params = HashElements.params($element);
                 $element.owlCarousel({
                     rtl: JSON.parse(hash_element_params.is_rtl),
-                    autoplay: JSON.parse(params.autoplay),
+                    autoplay: HashElements.bool(params.autoplay),
                     items: 1,
                     loop: true,
-                    nav: JSON.parse(params.nav),
+                    nav: HashElements.bool(params.nav),
                     dots: false,
-                    autoplayTimeout: params.pause,
+                    autoplayTimeout: HashElements.num(params.pause, 5000),
                     animateOut: 'fadeOut',
                     navText: ['<i class="mdi-chevron-left"></i>', '<i class="mdi-chevron-right"></i>']
                 });
@@ -152,15 +168,15 @@
         totalSlider: function ($scope) {
             var $element = $scope.find('.het-bx-slider');
             if ($element.length > 0) {
-                var params = JSON.parse($element.attr('data-params'));
+                var params = HashElements.params($element);
                 $element.owlCarousel({
                     rtl: JSON.parse(hash_element_params.is_rtl),
-                    autoplay: JSON.parse(params.autoplay),
+                    autoplay: HashElements.bool(params.autoplay),
                     items: 1,
                     loop: true,
-                    nav: JSON.parse(params.nav),
-                    dots: JSON.parse(params.dots),
-                    autoplayTimeout: params.pause,
+                    nav: HashElements.bool(params.nav),
+                    dots: HashElements.bool(params.dots),
+                    autoplayTimeout: HashElements.num(params.pause, 5000),
                     animateOut: 'fadeOut',
                     navText: ['<i class="mdi-chevron-left"></i>', '<i class="mdi-chevron-right"></i>']
                 });
@@ -213,27 +229,27 @@
         totalLogoSlider: function ($scope) {
             var $element = $scope.find('.het-client-logo-slider');
             if ($element.length > 0) {
-                var params = JSON.parse($element.attr('data-params'));
+                var params = HashElements.params($element);
                 $element.owlCarousel({
                     rtl: JSON.parse(hash_element_params.is_rtl),
-                    autoplay: JSON.parse(params.autoplay),
+                    autoplay: HashElements.bool(params.autoplay),
                     loop: true,
                     nav: false,
-                    dots: JSON.parse(params.dots),
-                    autoplayTimeout: params.pause,
+                    dots: HashElements.bool(params.dots),
+                    autoplayTimeout: HashElements.num(params.pause, 5000),
                     navText: ['<i class="mdi-chevron-left"></i>', '<i class="mdi-chevron-right"></i>'],
                     responsive: {
                         0: {
-                            items: params.items_mobile,
-                            margin: params.margin_mobile,
+                            items: HashElements.num(params.items_mobile, 1),
+                            margin: HashElements.num(params.margin_mobile, 30),
                         },
                         480: {
-                            items: params.items_tablet,
-                            margin: params.margin_tablet,
+                            items: HashElements.num(params.items_tablet, 2),
+                            margin: HashElements.num(params.margin_tablet, 30),
                         },
                         768: {
-                            items: params.items,
-                            margin: params.margin,
+                            items: HashElements.num(params.items, 3),
+                            margin: HashElements.num(params.margin, 30),
                         }
                     }
                 });
@@ -242,25 +258,36 @@
         totalTestimonialSlider: function ($scope) {
             var $element = $scope.find('.het-testimonial-slider');
             if ($element.length > 0) {
-                var params = JSON.parse($element.attr('data-params'));
+                var params = HashElements.params($element);
                 $element.owlCarousel({
                     rtl: JSON.parse(hash_element_params.is_rtl),
                     items: 1,
-                    autoplay: JSON.parse(params.autoplay),
+                    autoplay: HashElements.bool(params.autoplay),
                     loop: true,
-                    nav: JSON.parse(params.nav),
-                    dots: JSON.parse(params.dots),
-                    autoplayTimeout: params.pause,
+                    nav: HashElements.bool(params.nav),
+                    dots: HashElements.bool(params.dots),
+                    autoplayTimeout: HashElements.num(params.pause, 5000),
                     navText: ['<i class="mdi-chevron-left"></i>', '<i class="mdi-chevron-right"></i>']
                 });
             }
         },
         totalCounter: function ($scope) {
-            var $element = $scope.find('.het-counter');
-            if ($element.length > 0) {
+            // hash-counter is printed by the widget; KSES strips it from post content, so forged counters are skipped.
+            var $element = $scope.find('.het-counter[hash-counter]').first();
+            var $odometer = $element.find('.odometer').first();
+            if ($odometer.length > 0) {
+                var el = $odometer[0];
+                var count = parseInt($odometer.attr('data-count'), 10) || 0;
+                var odometer = el.odometer;
+                if (!odometer && typeof window.Odometer === 'function') {
+                    odometer = new window.Odometer({el: el, value: parseInt($odometer.text(), 10) || 0});
+                }
                 $element.waypoint(function () {
-                    var $odometer = $element.find('.odometer');
-                    $odometer.html($odometer.data('count'));
+                    if (odometer) {
+                        odometer.update(count);
+                    } else {
+                        $odometer.text(count);
+                    }
                     this.destroy();
                 }, {
                     offset: '90%',

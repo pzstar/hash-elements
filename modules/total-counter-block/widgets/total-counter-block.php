@@ -191,7 +191,7 @@ class TotalCounterBlock extends Widget_Base {
     protected function render() {
         $settings = $this->get_settings_for_display();
         ?>
-        <div class="het-counter">
+        <div class="het-counter" hash-counter>
             <div class="het-counter-icon">
                 <?php \Elementor\Icons_Manager::render_icon($settings['counter_icon'], ['aria-hidden' => 'true']); ?>
             </div>

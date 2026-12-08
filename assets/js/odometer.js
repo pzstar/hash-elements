@@ -592,27 +592,17 @@
 
   })();
 
-  Odometer.options = (_ref = window.odometerOptions) != null ? _ref : {};
-
-  setTimeout(function() {
-    var k, v, _base, _ref1, _results;
-    if (window.odometerOptions) {
-      _ref1 = window.odometerOptions;
-      _results = [];
-      for (k in _ref1) {
-        v = _ref1[k];
-        _results.push((_base = Odometer.options)[k] != null ? (_base = Odometer.options)[k] : _base[k] = v);
-      }
-      return _results;
-    }
-  }, 0);
+  // Options never come from a page global (DOM named access can clobber it); the plugin starts each Odometer itself.
+  Odometer.options = {
+    auto: false
+  };
 
   Odometer.init = function() {
     var el, elements, _i, _len, _ref1, _results;
     if (document.querySelectorAll == null) {
       return;
     }
-    elements = document.querySelectorAll(Odometer.options.selector || '.odometer');
+    elements = document.querySelectorAll('.odometer');
     _results = [];
     for (_i = 0, _len = elements.length; _i < _len; _i++) {
       el = elements[_i];

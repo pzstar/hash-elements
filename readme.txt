@@ -3,7 +3,7 @@ Contributors: hashthemes
 Tags: elementor, hashthemes, drag and drop, page builder
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -40,6 +40,11 @@ The easy way to install the plugin is via WordPress.org plugin directory.
 </ol>
 
 == Changelog ==
+= 1.6.2 - 8 Dec, 2026 =
+* Security - The Total Counter script ran on any element a page carried with the widget's type and wrote that element's count attribute as HTML, so content elsewhere on a page could run JavaScript; it now acts only on the widget's own markup and treats the count as a number - Fixed
+* Security - The counter animation script read its options from a page global that page content could replace; it now takes options only from the plugin and starts each counter from the plugin's own code - Fixed
+* Slider and carousel widgets now ignore invalid settings markup instead of trusting the values a page carries - Changed
+
 = 1.6.1 - 28 Nov, 2026 =
 * Security - The portfolio layout script loaded on every Elementor page, and content elsewhere on a page could start it with its own options and run JavaScript; it now loads only with the Portfolio Masonry widget and starts only from the plugin's own code - Fixed
 * Security - News, Tile, Ticker, Carousel, Timeline and Blog widgets could list entries of private post types, such as WooCommerce coupons; they now only list the public post types offered in their Source option - Fixed
